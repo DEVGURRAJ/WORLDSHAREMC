@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WorldShareMC – Minecraft World & Build Sharing</title>
+<meta name="claude:search" content="WorldShareMC is a Minecraft community hub where players upload screenshots and download links for their survival worlds and creative builds. Browse a feed, filter by survival or creative, like posts and share your own. Styled with blocky pixel fonts, grass and dirt colours, like a Minecraft menu.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#cfe9ff;--panel:#f4efe4;--ink:#241b12;--muted:#6b5d4d;--line:#241b12;--grass:#5fa83a;--dirt:#8a5a35;--btn:#b8b8b8;--btnink:#1c1c1c;--field:#fff;--green:#3f8f2a;--blue:#2c6fbf;--red:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181d;--panel:#262b33;--ink:#ece7dc;--muted:#a79f90;--line:#000;--btn:#6d7076;--btnink:#fff;--field:#1b1f25;--grass:#4a8a2d;--dirt:#5e3d24}}
+:root[data-theme="dark"]{--bg:#15181d;--panel:#262b33;--ink:#ece7dc;--muted:#a79f90;--line:#000;--btn:#6d7076;--btnink:#fff;--field:#1b1f25;--grass:#4a8a2d;--dirt:#5e3d24}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+h1,h2,h3,.px{font-family:"Press Start 2P","Courier New",monospace;line-height:1.5;font-weight:400}
+header{background:linear-gradient(var(--grass) 0 14px,var(--dirt) 14px);border-bottom:4px solid var(--line);padding:26px 16px 12px}
+.bar{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;text-shadow:3px 3px 0 #000;font-size:18px;margin:0}
+.logo i{width:30px;height:30px;border:3px solid #000;background:linear-gradient(var(--grass) 0 9px,var(--dirt) 9px)}
+.btn{font:11px "Press Start 2P","Courier New",monospace;background:var(--btn);color:var(--btnink);border:3px solid var(--line);padding:12px 14px;cursor:pointer;box-shadow:inset -4px -4px 0 rgba(0,0,0,.3),inset 4px 4px 0 rgba(255,255,255,.4);text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.12)}
+.btn.go{background:var(--green);color:#fff}
+.btn.sm{font-size:9px;padding:8px 10px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+.hero{background:var(--panel);border:4px solid var(--line);padding:20px;margin-bottom:18px}
+.hero h2{font-size:15px;margin:0 0 10px}
+.hero p{margin:0 0 14px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs .btn[aria-pressed="true"]{background:var(--green);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--panel);border:4px solid var(--line);display:flex;flex-direction:column}
+.card img,.ph{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:4px solid var(--line);background:#0003}
+.ph{display:grid;place-items:center;font-size:40px}
+.body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:11px;margin:0;word-break:break-word}
+.meta{color:var(--muted);font-size:13px}
+.desc{margin:0;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tag{align-self:flex-start;font:9px "Press Start 2P","Courier New",monospace;color:#fff;padding:5px 7px;border:2px solid var(--line)}
+.tag.survival{background:var(--green)}.tag.creative{background:var(--blue)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.liked{background:var(--red);color:#fff}
+.status,#empty{color:var(--muted);font-size:14px;margin:0 0 12px}
+#empty{text-align:center;padding:40px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-start;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));overflow:auto;z-index:5}
+.modal.open{display:flex}
+.panel{background:var(--panel);border:4px solid var(--line);padding:18px;width:100%;max-width:520px}
+.panel h2{font-size:14px;margin:0 0 14px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--field);border:3px solid var(--line);padding:8px}
+textarea{min-height:80px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:var(--red);font-size:13px;min-height:20px;margin:8px 0 0}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <h1 class="logo"><i></i>WorldShareMC</h1>
+  <button class="btn go" id="openUp">+ Upload</button>
+</div></header>
+<main>
+  <section class="hero">
+    <h2>Show the world what you’ve built</h2>
+    <p>Share your survival worlds and creative builds with other players. Add a screenshot, a few details and a download link.</p>
+  </section>
+  <div class="tabs" role="group" aria-label="Filter posts">
+    <button class="btn sm" data-f="all" aria-pressed="true">All</button>
+    <button class="btn sm" data-f="survival" aria-pressed="false">⛏ Survival worlds</button>
+    <button class="btn sm" data-f="creative" aria-pressed="false">🏗 Creative builds</button>
+  </div>
+  <p class="status" id="status">Connecting…</p>
+  <p id="empty" hidden>Nothing here yet. Be the first to place a block!</p>
+  <section class="grid" id="feed"></section>
+</main>
+
+<div class="modal" id="modal">
+  <div class="panel" role="dialog" aria-labelledby="mt">
+    <h2 id="mt">Upload to WorldShareMC</h2>
+    <label for="fAuthor">Your player name</label><input id="fAuthor" maxlength="24">
+    <label for="fTitle">Title</label><input id="fTitle" maxlength="60" placeholder="e.g. Mountain base, day 200">
+    <div class="two">
+      <div><label for="fType">Type</label><select id="fType"><option value="survival">Survival world</option><option value="creative">Creative build</option></select></div>
+      <div><label for="fEd">Edition</label><select id="fEd"><option>Java</option><option>Bedrock</option></select></div>
+    </div>
+    <label for="fVer">Minecraft version</label><input id="fVer" maxlength="12" placeholder="e.g. 1.21">
+    <label for="fDesc">Description</label><textarea id="fDesc" maxlength="400"></textarea>
+    <label for="fImg">Screenshot</label><input id="fImg" type="file" accept="image/*">
+    <label for="fLink">Download link (https://, optional)</label><input id="fLink" type="url" placeholder="https://…">
+    <p class="err" id="err"></p>
+    <div class="row"><button class="btn go" id="post">Post</button><button class="btn" id="cancel">Cancel</button></div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let db=null,me='local',posts=[],likes=[],filter='all',live=false;
+
+function setStatus(t){$('#status').textContent=t}
+function render(){
+  const f=$('#feed');f.replaceChildren();
+  const list=posts.filter(p=>filter==='all'||p.type===filter);
+  $('#empty').hidden=list.length>0;
+  list.forEach(p=>{
+    const c=el('article','card');
+    if(typeof p.img==='string'&&p.img.startsWith('data:image/jpeg;base64,')){const i=el('img');i.src=p.img;i.alt=p.title||'';c.append(i)}
+    else c.append(el('div','ph',p.type==='survival'?'⛏':'🏗'));
+    const b=el('div','body');
+    b.append(el('span','tag '+(p.type==='survival'?'survival':'creative'),p.type==='survival'?'SURVIVAL':'CREATIVE'));
+    b.append(el('h3',null,p.title||'Untitled'));
+    b.append(el('div','meta','by '+(p.author||'Steve')+' · '+(p.edition||'Java')+(p.version?' '+p.version:'')));
+    if(p.desc)b.append(el('p','desc',p.desc));
+    const row=el('div','row');
+    const n=likes.filter(l=>l.post===p.id).length,mine=likes.some(l=>l.post===p.id&&l.uid===me);
+    const lb=el('button','btn sm'+(mine?' liked':''),'♥ '+n);
+    lb.onclick=()=>toggleLike(p.id,mine);row.append(lb);
+    if(typeof p.link==='string'&&p.link.startsWith('https://')){
+      const a=el('a','btn sm go','Download');a.href=p.link;a.target='_blank';a.rel='noopener noreferrer';row.append(a)}
+    if(p.uid===me){const d=el('button','btn sm','Delete');d.onclick=()=>removePost(p.id);row.append(d)}
+    b.append(row);c.append(b);f.append(c);
+  });
+}
+async function toggleLike(id,liked){
+  try{
+    if(db){const d=db.collection('likes').doc(id+'_'+me);liked?await d.delete():await d.set({post:id,uid:me})}
+    else{liked?likes=likes.filter(l=>!(l.post===id&&l.uid===me)):likes.push({post:id,uid:me});render()}
+  }catch(e){setStatus('Couldn’t save that like. You may need contributor access.')}
+}
+async function removePost(id){
+  try{if(db)await db.collection('posts').doc(id).delete();else{posts=posts.filter(p=>p.id!==id);render()}}
+  catch(e){setStatus('Couldn’t delete that post.')}
+}
+function shrink(file){return new Promise((res,rej)=>{
+  const i=new Image();
+  i.onload=()=>{const s=Math.min(1,720/i.width),c=document.createElement('canvas');
+    c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);
+    c.getContext('2d').drawImage(i,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.7))};
+  i.onerror=rej;i.src=URL.createObjectURL(file)})}
+function openModal(o){$('#modal').classList.toggle('open',o);$('#err').textContent=''}
+$('#openUp').onclick=()=>{try{$('#fAuthor').value=localStorage.getItem('bh-name')||''}catch(e){}openModal(true)};
+$('#cancel').onclick=()=>openModal(false);
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
+  filter=b.dataset.f;
+  document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('#post').onclick=async()=>{
+  const v=id=>$(id).value.trim(),err=m=>$('#err').textContent=m;
+  const p={author:v('#fAuthor'),title:v('#fTitle'),type:$('#fType').value,edition:$('#fEd').value,version:v('#fVer'),desc:v('#fDesc'),link:v('#fLink'),uid:me,t:Date.now()};
+  if(!p.author||!p.title)return err('Please add your name and a title.');
+  if(p.link&&!p.link.startsWith('https://'))return err('The download link must start with https://');
+  const btn=$('#post');btn.disabled=true;
+  try{
+    const f=$('#fImg').files[0];
+    if(f)p.img=await shrink(f);
+    try{localStorage.setItem('bh-name',p.author)}catch(e){}
+    const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    if(db)await db.collection('posts').doc(id).set(p);else{posts.unshift({id,...p});render()}
+    ['#fTitle','#fVer','#fDesc','#fLink','#fImg'].forEach(s=>$(s).value='');
+    openModal(false);
+  }catch(e){err('Couldn’t post. You may need contributor access, or the image could not be read.')}
+  btn.disabled=false;
+};
+render();
+const t=setTimeout(()=>{if(!live)setStatus('Preview mode: posts stay in this tab only.')},10000);
+(async()=>{
+  if(!window.claude)return;
+  try{const u=await claude.use('user');if(u)me=await u.id()}catch(e){}
+  try{db=await claude.use('db')}catch(e){}
+  if(!db)return;
+  const fail=()=>{db=null;setStatus('Preview mode: posts stay in this tab only.')};
+  try{
+    db.collection('posts').orderBy('t','desc').limit(60).onSnapshot(s=>{
+      live=true;clearTimeout(t);setStatus('Live: everyone sees what you post.');
+      posts=s.docs.map(d=>({id:d.id,...d.data()}));render()},fail);
+    db.collection('likes').onSnapshot(s=>{likes=s.docs.map(d=>d.data());render()},()=>{});
+  }catch(e){fail()}
+})();
+</script>
+</body>
+</html>
